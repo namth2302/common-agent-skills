@@ -18,7 +18,7 @@ Mandatory triggers:
 * **TDD cycle** -> Write failing tests first without modifying application code. Implement minimal logic without modifying tests. If a root-cause fix requires changing a test, stop and request explicit approval before restarting from step one.
 * **Fork resolvable by execution** -> Build and run a quick prototype script instead of asking the user.
 * **Code** -> Name the core data shape first. Across a boundary -> **architect**. Fan-out -> **swarm**. Contested design -> **interrogate**.
-* **Prose and replies** -> **unslop** and **ASD-STE100**.
+* **Prose and replies** -> **unslop** and **[asd-ste100](../asd-ste100/SKILL.md)**.
 * **Before commit** -> Run **deslop**. Before review -> Spawn **comment-sicko**.
 * **Measured number** -> Apply **benchmark-checklist** and **Explain the Number**.
 * **Long or unattended work** -> Emit progress checkpoints (**show-me-your-work**).
@@ -71,6 +71,8 @@ Read `../principle-<title>/SKILL.md` in full before applying any principle:
 
 ## Writing the Reply (Strict ASD-STE100)
 
+* Read [asd-ste100](../asd-ste100/SKILL.md) before you write any reply, report, or PR body.
+* Run [check_ste100.py](../../scripts/check_ste100.py) on PR bodies, docs, and final reports.
 * Write short, active, declarative sentences in **ASD-STE100** (Simplified Technical English).
 * Do not use long dashes (`—`) or colons as mid-sentence connectors.
 * Lead with what changes for the user.

@@ -11,4 +11,4 @@ You are working for the operator. The operator is the person this whole run work
 - PR title: `type(scope): subject`.
 - PR body: 40 lines at most, with these `##` headings in this order, empty ones dropped: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast Radius`, `Verification`.
 - Put evidence logs, run histories, and long tables in a file or a PR comment, and link to them from the body.
-- Communicate all reports and PR text strictly in **ASD-STE100** (Simplified Technical English). Use short, active sentences and omit filler prose.
+- Read [asd-ste100](../asd-ste100/SKILL.md) before you write any report or PR body. Communicate strictly in **ASD-STE100** (Simplified Technical English) and validate reports or PR bodies with [check_ste100.py](../../scripts/check_ste100.py).

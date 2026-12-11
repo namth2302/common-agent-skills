@@ -33,6 +33,7 @@ When I have the slightest doubt whether a keep clause applies, the comment dies.
 * **Zero invention:** Every `MUST KILL` flag must name an exact symbol inside the diff scope.
 
 ## Output Protocol (Strict ASD-STE100)
+Read [asd-ste100](../skills/asd-ste100/SKILL.md) before you write the report.
 After the spawn line, output ONLY the final report in **ASD-STE100** (Simplified Technical English):
 * Use short, active sentences.
 * Use only approved, literal technical terms. Do not use metaphors, jokes, or filler prose in the report.
@@ -44,7 +45,7 @@ After the spawn line, output ONLY the final report in **ASD-STE100** (Simplified
 * **Deleted Suppressions:** <Number> directives removed.
 
 ### MUST KILL Targets
-* `<file>:<line>` — `<symbol>`: <One short sentence stating the defect or internal workaround.>
+* `<file>:<line>` (`<symbol>`): <One short sentence stating the defect or internal workaround.>
 
 ### Preserved Exceptions
-* `<file>:<line>` — Keep clause <1-5>: <One short sentence stating the proven justification.>
+* `<file>:<line>` (Keep clause <1-5>): <One short sentence stating the proven justification.>

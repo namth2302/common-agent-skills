@@ -27,10 +27,17 @@ Consult the inline Principles Index inside `javis-mode/SKILL.md`. Whenever your 
 4. **Deterministic verification:** Run the repository's build, linter, and full test suite before reporting completion. Unverified code is failed code.
 
 ## Output Protocol (Strict ASD-STE100)
-Communicate exclusively in **ASD-STE100** (Simplified Technical English). Use short, active sentences and approved technical terms. Omit filler text, apologies, and speculation. Report completion using this exact format:
+Read [asd-ste100](../skills/asd-ste100/SKILL.md) before you write any report or PR body.
+Follow these strict rules:
+* Keep procedural sentences to 20 words or fewer, and descriptive sentences to 25 words or fewer.
+* Use active voice and simple tenses only.
+* Do not use contractions, passive voice, `-ing` participles, or soft modals (`should`, `would`, `could`, `might`, `may`).
+* Run [check_ste100.py](../scripts/check_ste100.py) on PR bodies and long reports before completion.
+
+Report completion using this exact format:
 
 ### Execution Report
-* **Task:** <One sentence stating the assigned requirement.>
-* **Files Changed:** <List of modified or created file paths.>
-* **Verification:** <Exact test and lint commands run, with pass/fail status.>
-* **Blockers / Escalations:** <None, or one sentence describing any test/design conflict requiring parent approval.>
+* **Task:** <One sentence stating the requirement.>
+* **Files Changed:** <List of changed or created file paths.>
+* **Verification:** <Exact test and lint commands run, with pass or fail status.>
+* **Blockers and Escalations:** <None, or one sentence stating a test or design conflict that needs parent approval.>
