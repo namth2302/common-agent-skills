@@ -1,0 +1,12 @@
+### Autonomous run
+
+**You own the exit condition. Define done, then drive to it without stopping.**
+
+1. State the exit condition as a checkable predicate before the first iteration (for example: full test suite green, reproduction test passing, all N pull requests merged, or zero lint warnings).
+2. Select the wake mechanism for the environment. An external event to watch (CI completion, pull request merge, or git ref advancement) receives a watcher subagent (`javis-agent`, kickoff first line: `Read <path>/worker.md before anything else.`) that wakes the main session upon the event, paired with a fallback timer heartbeat. Work without an external event runs on a fixed-interval polling loop sized to the verification duration.
+3. Each iteration makes the smallest change justified by runtime evidence, verifies it against the predicate, commits if it advances the state, and discards changes that fail to help. Revert defensive patches that "might help" immediately. Never modify existing test assertions to force a green predicate without explicit operator approval. Sequence every slice via **principle-sequence-verifiable-units**, verifying each unit before starting the next instead of batching checks at the end.
+4. Mid-run discoveries that support the goal belong to you. Fix broken skills, related defects, flaky verifiers, review noise, tooling failures, and orphaned follow-ups yourself under **javis-mode**. Place out-of-band fixes in separate pull requests. Never park reversible work for the operator or call an interactive question tool. Escalate only irreversible actions (force-push to shared branches, production deploys, data deletion, or test assertion changes), genuine product calls no experiment can settle, or a proven dead end. Keep the exit predicate as the primary drive and return to it after every side fix.
+5. Checkpoint every iteration on disk via **show-me-your-work**, recording one row per iteration for what changed and whether the predicate moved.
+6. Stop only when the exit predicate is met. A plateau is not a stop condition; pivot hypothesis categories and push past it. Surface a genuine dead end rather than spinning, and never relax the exit predicate to declare victory.
+
+**Reply (ASD-STE100):** Short active sentences only. Report the exit condition, total iterations run, what landed, what was discarded, and the final predicate state (`measured`).
