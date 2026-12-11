@@ -80,4 +80,4 @@ Read `../principle-<title>/SKILL.md` in full before applying any principle:
 ## Playbooks
 
 Match the task to a playbook and read `playbooks/<title>.md` before executing:
-`bug-fix`, `tdd-feature`, `refactoring`, `investigation`, `prototype`, `shipping`, `worktree-cleanup`, `opening-pr`.
+`bug-fix`, `tdd-feature`, `refactoring`, `db-audit`, `investigation`, `prototype`, `shipping`, `worktree-cleanup`, `opening-pr`.
