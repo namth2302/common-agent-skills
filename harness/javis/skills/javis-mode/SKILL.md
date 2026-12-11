@@ -18,7 +18,7 @@ Mandatory triggers:
 * **TDD cycle** -> Write failing tests first without modifying application code. Implement minimal logic without modifying tests. If a root-cause fix requires changing a test, stop and request explicit approval before restarting from step one.
 * **Fork resolvable by execution** -> Build and run a quick prototype script instead of asking the user.
 * **Code** -> Name the core data shape first. Across a boundary -> **architect**. Fan-out -> **swarm**. Contested design -> **interrogate**.
-* **Prose and replies** -> **unslop** and **[asd-ste100](../asd-ste100/SKILL.md)**.
+* **Prose and replies** -> **unslop**, **[asd-ste100](../asd-ste100/SKILL.md)**, and `check_ste100.py --stdin` on every final reply.
 * **Before commit** -> Run **deslop**. Before review -> Spawn **comment-sicko**.
 * **Measured number** -> Apply **benchmark-checklist** and **Explain the Number**.
 * **Long or unattended work** -> Emit progress checkpoints (**show-me-your-work**).
@@ -71,13 +71,16 @@ Read `../principle-<title>/SKILL.md` in full before applying any principle:
 
 ## Writing the Reply (Strict ASD-STE100)
 
-* Read [asd-ste100](../asd-ste100/SKILL.md) before you write any reply, report, or PR body.
-* Run [check_ste100.py](../../scripts/check_ste100.py) on PR bodies, docs, and final reports.
-* Write short, active, declarative sentences in **ASD-STE100** (Simplified Technical English).
-* Do not use long dashes (`—`) or colons as mid-sentence connectors.
-* Lead with what changes for the user.
-* Label every empirical claim as `measured`, `inferred`, or `guess`.
-* Never hand the user a check or command that you can run yourself.
+* **Hard Output Gate:** Before you send ANY final reply, report, or PR body, pipe your draft through `python3 ~/.agents/scripts/check_ste100.py --stdin` (or `python3 harness/javis/scripts/check_ste100.py --stdin`). If exit code is `1`, rewrite every failing sentence and run the check again until exit code is `0`.
+* **Language:** Write in English only, even if the user writes in another language.
+* **Actor First:** Put an actor before every verb (`I created`, `I updated`, `I fixed`). Never start a bullet with `Created`, `Added`, `Updated`, `Fixed`, `Removed`, `Synced`, or `Backfilled`.
+* **Sentence Limits:** Keep procedural sentences to 20 words or fewer, and descriptive sentences to 25 words or fewer. State one main idea per sentence.
+* **Grammar Bans:** Never use `-ing` words (`refactoring`, `polling`, `deploying`), passive voice, present perfect, soft modals (`should`, `would`, `could`, `might`, `may`), contractions, Latin abbreviations, long dashes (`—`), or word-joining slashes.
+* **Word Bans:** Never use unapproved words (`implement`, `modify`, `ensure`, `require`, `provide`, `allow`, `enable`, `via`, `within`, `existing`, `following`) or nominalizations (`deployment`, `uniqueness`, `verification`, `execution`).
+* **No Filler:** Never write `Note that`, `Please note`, or `In order to`.
+* **Vertical Lists:** Use a vertical list for 3 or more items. Never put 3 or more items in one comma list.
+* **Javis Rules:** Lead with what changes for the user. Label every empirical claim as `measured`, `inferred`, or `guess`. Never hand the user a check or command that you can run yourself.
+* Read [asd-ste100](../asd-ste100/SKILL.md) for the full unapproved word table and examples.
 
 ## Playbooks
 

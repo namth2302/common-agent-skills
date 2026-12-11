@@ -86,11 +86,73 @@ UNAPPROVED_WORDS = {
     "following": "next or these",
 }
 
+NOMINALIZATIONS = {
+    "deployment": "deploy",
+    "uniqueness": "unique",
+    "implementation": "build or change",
+    "modification": "change",
+    "execution": "run",
+    "verification": "check or test",
+    "validation": "check",
+    "configuration": "config",
+    "refactoring": "change",
+}
+
+NO_ACTOR_VERBS = (
+    "added",
+    "backfilled",
+    "changed",
+    "created",
+    "deleted",
+    "dropped",
+    "fixed",
+    "implemented",
+    "migrated",
+    "modified",
+    "moved",
+    "refactored",
+    "removed",
+    "replaced",
+    "synced",
+    "trimmed",
+    "updated",
+    "verified",
+)
+
+ING_ALLOWLIST = {
+    "during",
+    "string",
+    "thing",
+    "nothing",
+    "something",
+    "everything",
+    "warning",
+    "setting",
+    "heading",
+    "meaning",
+    "spring",
+    "ring",
+    "bring",
+    "king",
+    "wing",
+}
+
 UNAPPROVED_PHRASE_RE = re.compile(r"\bprior\s+to\b", re.IGNORECASE)
 UNAPPROVED_WORD_RE = re.compile(
     r"\b(" + "|".join(re.escape(w) for w in UNAPPROVED_WORDS) + r")\b",
     re.IGNORECASE,
 )
+NOMINALIZATION_RE = re.compile(
+    r"\b(" + "|".join(re.escape(w) for w in NOMINALIZATIONS) + r")\b",
+    re.IGNORECASE,
+)
+NO_ACTOR_RE = re.compile(
+    r"^(" + "|".join(re.escape(w) for w in NO_ACTOR_VERBS) + r")\b",
+    re.IGNORECASE,
+)
+ING_WORD_RE = re.compile(r"\b([A-Za-z]{4,}ing)\b", re.IGNORECASE)
+FILLER_RE = re.compile(r"\b(note that|please note|in order to)\b", re.IGNORECASE)
+INLINE_LIST_RE = re.compile(r",\s+[^,]+,\s+(?:and|or)\b", re.IGNORECASE)
 
 CONTRACTION_RE = re.compile(
     r"\b(?:[A-Za-z]+n't|(?:it|that|there|what|here|who)'s|[A-Za-z]+'(?:re|ve|ll|d))\b",
@@ -117,7 +179,7 @@ HAVE_PARTICIPLE_RE = re.compile(
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
 INLINE_CODE_RE = re.compile(r"`[^`]+`")
-LIST_PREFIX_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+")
+LIST_PREFIX_RE = re.compile(r"^\s*(?:[-*+•]|\d+[.)])\s+")
 BLOCKQUOTE_PREFIX_RE = re.compile(r"^\s*>\s*")
 
 
@@ -163,7 +225,12 @@ def split_sentences(prose_lines: list[tuple[int, str]]) -> list[tuple[int, str]]
     """Split prose lines into (start_line, sentence) pairs."""
     sentences: list[tuple[int, str]] = []
     for line_no, line in prose_lines:
-        protected = re.sub(r"\b(e\.g\.|i\.e\.|etc\.)", lambda m: m.group(0).replace(".", "<DOT>"), line, flags=re.IGNORECASE)
+        protected = re.sub(
+            r"\b(e\.g\.|i\.e\.|etc\.)",
+            lambda m: m.group(0).replace(".", "<DOT>"),
+            line,
+            flags=re.IGNORECASE,
+        )
         parts = re.split(r"(?<=[.!?])\s+", protected)
         for part in parts:
             sentence = part.replace("<DOT>", ".").strip()
@@ -185,6 +252,13 @@ def check_text(source: str, text: str, max_words: int) -> list[str]:
                 f"{source}:{line_no}: [word-count] {len(words)} words exceeds limit of {max_words}"
             )
 
+        no_actor_match = NO_ACTOR_RE.match(sentence)
+        if no_actor_match:
+            verb = no_actor_match.group(1)
+            violations.append(
+                f"{source}:{line_no}: [no-actor] '{verb}...' has no subject -> add an actor such as 'I'"
+            )
+
         if UNAPPROVED_PHRASE_RE.search(sentence):
             violations.append(
                 f"{source}:{line_no}: [unapproved-word] 'prior to' -> use 'before'"
@@ -195,6 +269,30 @@ def check_text(source: str, text: str, max_words: int) -> list[str]:
             replacement = UNAPPROVED_WORDS[word.lower()]
             violations.append(
                 f"{source}:{line_no}: [unapproved-word] '{word}' -> use '{replacement}'"
+            )
+
+        for match in NOMINALIZATION_RE.finditer(sentence):
+            word = match.group(1)
+            replacement = NOMINALIZATIONS[word.lower()]
+            violations.append(
+                f"{source}:{line_no}: [nominalization] '{word}' -> use '{replacement}'"
+            )
+
+        for match in ING_WORD_RE.finditer(sentence):
+            word = match.group(1)
+            if word.lower() not in ING_ALLOWLIST:
+                violations.append(
+                    f"{source}:{line_no}: [ing-word] '{word}' -> use a simple verb or noun"
+                )
+
+        for match in FILLER_RE.finditer(sentence):
+            violations.append(
+                f"{source}:{line_no}: [filler] '{match.group(1)}' -> delete filler phrase"
+            )
+
+        if INLINE_LIST_RE.search(sentence):
+            violations.append(
+                f"{source}:{line_no}: [inline-list] 3 or more comma items -> use a vertical list"
             )
 
         for match in CONTRACTION_RE.finditer(sentence):
