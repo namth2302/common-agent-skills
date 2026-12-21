@@ -2,7 +2,7 @@
 
 Invoked at the end of every execution playbook.
 
-Work from an isolated git worktree branched off trunk, and keep unrelated edits out of the tree. Rebase into small, atomic, landable commits per **principle-sequence-verifiable-units**. Run `deslop` and spawn `comment-sicko` over the diff before the final commit.
+Work from an isolated git worktree branched off trunk, and keep unrelated edits out of the tree. Rebase into small, atomic, landable commits per **principle-sequence-verifiable-units**. Run `deslop-please --json` per **[deslop](../../deslop/SKILL.md)** Phase 2 and spawn `comment-sicko` over the diff before the final commit.
 
 **Title:** `type(scope): subject`, naming the concrete symbol, package, or endpoint that carries the change.
 

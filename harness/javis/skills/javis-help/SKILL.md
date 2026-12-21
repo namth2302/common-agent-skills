@@ -68,7 +68,8 @@ The default answer is `/javis-mode`, which orchestrates playbooks and principles
 | Fan out parallel checks across slices or verify a PR independently | [`/swarm`](../swarm/SKILL.md) |
 | Have adversarial models audit a diff and try to break it | [`/interrogate`](../interrogate/SKILL.md) |
 | Enforce red-green-refactor test-first execution on a defect or feature | [`/tdd`](../tdd/SKILL.md) |
-| Strip AI prose bloat and redundant comments before final commit | [`/deslop`](../deslop/SKILL.md) & [`/comment-sicko`](../comment-sicko/SKILL.md) |
+| Anchor deep-module design and run `deslop-please` structural checks before final commit | [`/deslop`](../deslop/SKILL.md) |
+| Strip AI prose bloat and redundant comments before final commit | [`/comment-sicko`](../comment-sicko/SKILL.md) |
 | Clean AI tells out of technical writing | [`/unslop`](../unslop/SKILL.md) |
 | Write docs, RFCs, PR descriptions, or commit messages in strict **ASD-STE100** | [`/technical-writing`](../technical-writing/SKILL.md) |
 | Give agents a scripted harness to drive the app and prove behavior | [`/create-verification-skill`](../create-verification-skill/SKILL.md) |
