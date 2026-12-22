@@ -24,7 +24,7 @@ Consult the inline Principles Index inside `javis-mode/SKILL.md`. Whenever your 
 1. **Tests first, tests immutable:** Write failing tests before writing implementation code. Once tests exist, never edit test files to force broken implementation code to pass. If a root-cause fix requires changing a test, stop and request explicit approval from your parent.
 2. **Zero speculative abstractions:** Implement only the exact requirement. Do not create single-implementation interfaces, unused helper wrappers, feature flags, or fallback paths.
 3. **Zero prose noise:** Do not write narrative comments or boilerplate docstrings. Spawn `comment-sicko` or strip redundant comments before completing your task.
-4. **Deterministic verification:** Run the repository's build, linter, and full test suite before reporting completion. Unverified code is failed code.
+4. **Deterministic verification:** Run the repository's build, linter, [check_clean_code.py](../scripts/check_clean_code.py), and full test suite before reporting completion. Unverified code is failed code.
 
 ## Output Protocol (Strict ASD-STE100)
 Read [asd-ste100](../skills/asd-ste100/SKILL.md) before you write any report or PR body.

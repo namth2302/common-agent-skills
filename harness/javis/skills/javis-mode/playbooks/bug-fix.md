@@ -12,7 +12,7 @@ Be scientific. Every shipped line traces to runtime evidence. Defensive guards t
    * Delegate implementation to a fresh `javis-agent` (kickoff first line: `Read <path>/worker.md before anything else.`) with exact file paths, the root-cause mechanism, and the failing test target.
    * Never modify existing test assertions to force green runs. If a root-cause fix requires changing an existing test, stop immediately and request operator approval before restarting from step 3.
 4. Verify on the same execution surface. The original reproduction now passes (`measured`). "Inconclusive" or wrong-surface runs do not pass. Flag them immediately. Unit tests alone verify branch behavior, not absence of the production defect.
-5. Remove any temporary instrumentation, run `deslop`, and spawn `comment-sicko` against the diff. Stage commits so the failing reproduction test lands before the fix commit in git history per **principle-sequence-verifiable-units**.
+5. Remove any temporary instrumentation, run `deslop` and `check_clean_code.py` (**[clean-code](../../clean-code/SKILL.md)**), and spawn `comment-sicko` against the diff. Stage commits so the failing reproduction test lands before the fix commit in git history per **principle-sequence-verifiable-units**.
 6. Run **Opening a PR**.
 
 **Reply (ASD-STE100):** Short active sentences only. Report what failed, the proven root cause (`measured`), the minimal fix, and how you verified it. Paste the failing-then-passing reproduction output verbatim.

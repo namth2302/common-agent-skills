@@ -69,6 +69,7 @@ The default answer is `/javis-mode`, which orchestrates playbooks and principles
 | Have adversarial models audit a diff and try to break it | [`/interrogate`](../interrogate/SKILL.md) |
 | Enforce red-green-refactor test-first execution on a defect or feature | [`/tdd`](../tdd/SKILL.md) |
 | Anchor deep-module design and run `deslop-please` structural checks before final commit | [`/deslop`](../deslop/SKILL.md) |
+| Anchor Uncle Bob Clean Code rules and run `check_clean_code.py` before final commit | [`/clean-code`](../clean-code/SKILL.md) |
 | Strip AI prose bloat and redundant comments before final commit | [`/comment-sicko`](../comment-sicko/SKILL.md) |
 | Clean AI tells out of technical writing | [`/unslop`](../unslop/SKILL.md) |
 | Write docs, RFCs, PR descriptions, or commit messages in strict **ASD-STE100** | [`/technical-writing`](../technical-writing/SKILL.md) |

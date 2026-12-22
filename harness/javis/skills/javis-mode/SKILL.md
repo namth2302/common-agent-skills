@@ -17,9 +17,9 @@ Mandatory triggers:
 * **Starting any subagent** -> Open its kickoff prompt with `Read <path>/worker.md before anything else.` where `<path>` is the absolute path of this skill folder. Keep the rest of the brief limited to the goal, the atomic task, and the absolute path to this `SKILL.md` for `javis-agent`.
 * **TDD cycle** -> Write failing tests first without modifying application code. Implement minimal logic without modifying tests. If a root-cause fix requires changing a test, stop and request explicit approval before restarting from step one.
 * **Fork resolvable by execution** -> Build and run a quick prototype script instead of asking the user.
-* **Code** -> Name the core data shape first and apply **[deslop](../deslop/SKILL.md)** Phase 1 design rules (deep modules, hidden fields, no cycles). Across a boundary -> **architect**. Fan-out -> **swarm**. Contested design -> **interrogate**.
+* **Code** -> Name the core data shape first, apply **[deslop](../deslop/SKILL.md)** Phase 1 design rules (deep modules, hidden fields, no cycles), and apply **[clean-code](../clean-code/SKILL.md)** Phase 1 rules (small functions, <= 3 args, no flag args, shallow nesting). Across a boundary -> **architect**. Fan-out -> **swarm**. Contested design -> **interrogate**.
 * **Prose and replies** -> **unslop**, **[asd-ste100](../asd-ste100/SKILL.md)**, and `check_ste100.py --stdin` on every final reply.
-* **Before commit** -> Run **[deslop](../deslop/SKILL.md)** Phase 2 (`deslop-please --json`). Before review -> Spawn **comment-sicko**.
+* **Before commit** -> Run **[deslop](../deslop/SKILL.md)** Phase 2 (`deslop-please --json`) and **[clean-code](../clean-code/SKILL.md)** Phase 2 (`check_clean_code.py`). Before review -> Spawn **comment-sicko**.
 * **Measured number** -> Apply **benchmark-checklist** and **Explain the Number**.
 * **Long or unattended work** -> Emit progress checkpoints (**show-me-your-work**).
 
